@@ -1,0 +1,19 @@
+{
+  "buildCommand": "cd frontend && npm install && npm run build",
+  "outputDirectory": "frontend/dist",
+  "framework": null,
+  "functions": {
+    "api/*.py": {
+      "runtime": "@vercel/python@4.5.0",
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    { "source": "/api/stocks", "destination": "/api/stocks" },
+    { "source": "/api/stock", "destination": "/api/stock" },
+    { "source": "/api/forecast", "destination": "/api/forecast" },
+    { "source": "/api/overview", "destination": "/api/overview" },
+    { "source": "/api/status", "destination": "/api/status" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
+}
